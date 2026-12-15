@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: xiaobu-health-assistant
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: "echo no-deps"
+    startCommand: "python run.py"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: QWEATHER_KEY
+        sync: false
+      - key: QWEATHER_HOST
+        sync: false
+      - key: DEFAULT_CITY_NAME
+        value: 广州
+      - key: DEFAULT_CITY_ID
+        value: "101280101"
+      - key: DEFAULT_LAT
+        value: "23.13"
+      - key: DEFAULT_LON
+        value: "113.26"
