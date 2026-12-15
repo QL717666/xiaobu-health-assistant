@@ -1,0 +1,13 @@
+# 构建镜像时排除：本地数据、密钥、报告与评测产物、缓存
+data/
+.env
+**/.env
+**/__pycache__/
+**/*.pyc
+eval/
+docs/
+tests/
+tools/
+*.md
+!README.md
+edge-profile/
