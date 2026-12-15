@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>小步 · 校园生活健康助手</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">步</span>
+    <div>
+      <h1>小步 <small>校园生活健康助手</small></h1>
+      <p class="sub" id="nowText">—</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="checkBtn" class="ghost" title="立即检查日程与天气提醒">检查提醒</button>
+    <button id="clearBtn" class="ghost" title="清空当前会话">新对话</button>
+  </div>
+</header>
+
+<div id="toasts" class="toasts"></div>
+
+<main class="layout">
+  <section class="chat">
+    <div class="companion" id="companion" title="摸摸小步">
+      <div class="comp-bubble" id="compBubble"></div>
+    </div>
+    <div id="messages" class="messages">
+      <div class="msg bot">
+        <div class="bubble">
+          我是小步。可以问我天气、日程、课程和健康方面的事。<br>
+          试试：「明天要带伞吗」「下周三下午三点提醒我去教务处交材料」。
+        </div>
+      </div>
+      <div class="chips" id="chips">
+        <button type="button" data-q="明天要带伞吗？">明天要带伞吗</button>
+        <button type="button" data-q="下周三下午三点提醒我去教务处交材料">帮我记个日程</button>
+        <button type="button" data-q="最近总是失眠，有什么办法吗">聊聊失眠</button>
+      </div>
+    </div>
+    <form id="chatForm" class="composer">
+      <textarea id="input" rows="1" placeholder="说点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+      <button type="submit" id="sendBtn">发送</button>
+    </form>
+  </section>
+
+  <aside class="side">
+    <div class="card" id="weatherCard">
+      <h2>天气 <span class="src" id="weatherSrc"></span></h2>
+      <div id="weatherBody" class="skeleton">加载中…</div>
+    </div>
+    <div class="card" id="alertCard" hidden>
+      <h2>天气突变提醒</h2>
+      <ul id="alertList"></ul>
+    </div>
+    <div class="card">
+      <h2>今明两天日程</h2>
+      <ul id="scheduleList" class="schedule"><li class="empty">加载中…</li></ul>
+    </div>
+  </aside>
+</main>
+
+<script src="/companion.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
